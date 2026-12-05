@@ -160,9 +160,8 @@ soc_discover <- function(
       limit = limit
     ) |>
     httr2::req_url_query(
-      ids = ids,
-      only = only,
-      .multi = "comma"
+      ids = if (!is.null(ids)) paste(ids, collapse = ","),
+      only = if (!is.null(only)) paste(only, collapse = ",")
     ) |>
     httr2::req_url_query(
       names = names,
@@ -181,8 +180,7 @@ soc_discover <- function(
   } else {
     req <- req |>
       httr2::req_url_query(
-        domains = domains,
-        .multi = "comma"
+        domains = if (!is.null(domains)) paste(domains, collapse = ",")
       ) |>
       httr2::req_url_query(
         categories = categories,
